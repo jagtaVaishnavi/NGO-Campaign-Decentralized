@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGODapp | Transparent Blockchain NGO Platform</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #06d6a0;
+            --text-dark: #2b2d42;
+            --text-light: #8d99ae;
+            --light-bg: #f8f9fa;
+            --white: #ffffff;
+            --dark: #212529;
+            --danger: #ef476f;
+            --warning: #ffd166;
+            --success: #06d6a0;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            background-color: var(--light-bg);
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        .navbar {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%);
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            letter-spacing: 1px;
+            font-size: 1.5rem;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            margin: 0 10px;
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--white);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .hero-section {
+            background: url('https://api.placeholder.com/1920/1080') center/cover no-repeat;
+            position: relative;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            color: var(--white);
+            padding: 6rem 0;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.9) 0%, rgba(6, 214, 160, 0.8) 100%);
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            border-radius: 50px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.4);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            border-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.5);
+        }
+        
+        .btn-outline-primary {
+            color: var(--primary);
+            border-color: var(--primary);
+            border-radius: 50px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
+        }
+        
+        .btn-connect {
+            background-color: var(--white);
+            color: var(--primary);
+            border-radius: 50px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-connect:hover {
+            background-color: var(--light-bg);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .connected {
+            background-color: #e6f7f1;
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+        
+        #accountAddress {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            margin-left: 10px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 200px;
+            display: inline-block;
+            white-space: nowrap;
+        }
+        
+        .stats-section {
+            margin-top: -100px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .stat-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            border-bottom: 4px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(67, 97, 238, 0.2);
+        }
+        
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            background-color: var(--light-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.8rem;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover .stat-icon {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .stat-title {
+            color: var(--text-light);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        
+        .section-title {
+            position: relative;
+            padding-bottom: 1rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .campaign-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            border: none;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .campaign-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(67, 97, 238, 0.2);
+        }
+        
+        .campaign-image {
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .campaign-card .card-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .campaign-type {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            background-color: var(--light-bg);
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .campaign-name {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .campaign-description {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+        
+        .campaign-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .campaign-creator {
+            display: flex;
+            align-items: center;
+        }
+        
+        .creator-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+            object-fit: cover;
+        }
+        
+        .progress {
+            height: 10px;
+            border-radius: 10px;
+            background-color: #e9ecef;
+            margin-bottom: 1rem;
+            overflow: visible;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 10px;
+            position: relative;
+        }
+        
+        .campaign-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+        
+        .campaign-stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        
+        .campaign-footer {
+            margin-top: auto;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .featured-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: var(--primary);
+            color: var(--white);
+            border-radius: 50px;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            z-index: 10;
+        }
+        
+        .category-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 3rem;
+        }
+        
+        .category-btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            background-color: var(--white);
+            color: var(--text-dark);
+            border: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .category-btn:hover, .category-btn.active {
+            background-color: var(--primary);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
+        }
+        
+        .testimonial-section {
+            background-color: var(--white);
+            padding: 5rem 0;
+        }
+        
+        .testimonial-card {
+            background-color: var(--light-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            margin: 1rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: '\201C';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 5rem;
+            color: rgba(67, 97, 238, 0.1);
+            font-family: sans-serif;
+            line-height: 1;
+        }
+        
+        .testimonial-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            border: 5px solid var(--white);
+            object-fit: cover;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+        
+        .testimonial-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .testimonial-role {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        
+        .how-it-works {
+            padding: 5rem 0;
+        }
+        
+        .step-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            height: 100%;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .step-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(67, 97, 238, 0.2);
+        }
+        
+        .step-card::before {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background-color: rgba(67, 97, 238, 0.05);
+            border-radius: 50%;
+            top: -75px;
+            right: -75px;
+            z-index: -1;
+        }
+        
+        .step-number {
+            font-size: 4rem;
+            font-weight: 800;
+            position: absolute;
+            right: 20px;
+            top: 10px;
+            color: rgba(67, 97, 238, 0.1);
+            line-height: 1;
+        }
+        
+        .step-icon {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(67, 97, 238, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        .step-card:hover .step-icon {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+        
+        .step-title {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .impact-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .impact-section::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            top: -150px;
+            right: -150px;
+        }
+        
+        .impact-section::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            bottom: -150px;
+            left: -150px;
+        }
+        
+        .impact-title {
+            color: var(--white);
+            margin-bottom: 3rem;
+        }
+        
+        .impact-title::after {
+            background-color: var(--white);
+        }
+        
+        .impact-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            height: 100%;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .impact-card:hover {
+            transform: translateY(-10px);
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        .impact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+        
+        .impact-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .impact-text {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            padding-top: 5rem;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+        
+        .footer-text {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-title {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+        
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary);
+            bottom: 0;
+            left: 0;
+            border-radius: 2px;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: block;
+        }
+        
+        .footer-links a:hover {
+            color: var(--white);
+            transform: translateX(5px);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 1.5rem;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            background-color: rgba(0, 0, 0, 0.2);
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 5rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            background-color: var(--primary-dark);
+            color: var(--white);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.5);
+        }
+        
+        .wallet-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .wallet-status.connected {
+            background-color: rgba(6, 214, 160, 0.1);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+        
+        .wallet-status.not-connected {
+            background-color: rgba(239, 71, 111, 0.1);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        .search-container {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1.5rem;
+            padding-left: 3rem;
+            border-radius: 50px;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 8px 25px rgba(67, 97, 238, 0.15);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+        
+        .loading-spinner {
+            text-align: center;
+            padding: 3rem 0;
+        }
+        
+        .skeleton-loader {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: 15px;
+            height: 400px;
+            margin-bottom: 30px;
+        }
+        
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        .notification-badge {
+            position: relative;
+        }
+        
+        .notification-badge::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background-color: var(--danger);
+            border-radius: 50%;
+            top: 0;
+            right: 0;
+        }
+    }
+</style>
+</head>
+<body>
+<!-- Back to Top Button -->
+<a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i></a>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="#"><i class="fas fa-hand-holding-heart me-2"></i>NGO Campaign DApp</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item">
+                    <a class="nav-link active" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="campaigns.html">Explore</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="dashboard.html">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="create-campaign.html">Start a Campaign</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#"><i class="far fa-bell notification-badge"></i></a>
+                </li>
+                <li class="nav-item ms-3">
+                    <button id="connectWallet" class="btn btn-connect">
+                        <i class="fas fa-wallet me-2"></i> Connect Wallet
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <span id="accountAddress" class="d-none">Not Connected</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-7 hero-content" data-aos="fade-right" data-aos-duration="1000">
+                <h1 class="hero-title">Make A Difference With Blockchain Transparency</h1>
+                <p class="hero-subtitle">Join our decentralized platform to create or support campaigns with complete transparency and accountability.</p>
+                <div class="hero-buttons">
+                    <a href="campaigns.html" class="btn btn-primary me-3 mb-2">Explore Campaigns</a>
+                    <a href="create-campaign.html" class="btn btn-outline-light mb-2">Start a Campaign</a>
+                </div>
+                <div class="wallet-status mt-4 not-connected" id="wallet-status-indicator">
+                    <i class="fas fa-circle-exclamation me-2"></i>
+                    Please connect your wallet to interact with the DApp
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-hand-holding-dollar"></i>
+                    </div>
+                    <div class="stat-number" id="totalRaised">$1.2M+</div>
+                    <div class="stat-title">Total Funds Raised</div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-number" id="totalSupporters">15,000+</div>
+                        <div class="stat-title">Global Supporters</div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div class="stat-number" id="totalCampaigns">450+</div>
+                        <div class="stat-title">Campaigns Launched</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Campaigns Section -->
+    <section class="section-padding">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Featured Campaigns</h2>
+            
+            <div class="category-filter" data-aos="fade-up">
+                <button class="category-btn active">All</button>
+                <button class="category-btn">Education</button>
+                <button class="category-btn">Healthcare</button>
+                <button class="category-btn">Environment</button>
+                <button class="category-btn">Disaster Relief</button>
+                <button class="category-btn">Community</button>
+            </div>
+            
+            <div class="search-container" data-aos="fade-up">
+                <input type="text" class="search-input" placeholder="Search campaigns...">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+            
+            <div class="row" id="campaignsList">
+                <!-- Campaign cards will be loaded here dynamically -->
+                <!-- Sample Campaign Card -->
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="campaign-card">
+                        <span class="featured-badge">Featured</span>
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPaCFkXeAz0Ge_ucAhsG-LM-RIUiTJw4yPcw&s" alt="Clean Water Initiative" class="campaign-image">
+                        <div class="card-body">
+                            <span class="campaign-type">Environment</span>
+                            <h5 class="campaign-name">Clean Water Initiative</h5>
+                            <p class="campaign-description">Providing clean water solutions to communities in need through sustainable technology.</p>
+                            <div class="campaign-meta">
+                                <div class="campaign-creator">
+                                    <img src="/api/placeholder/30/30" alt="Creator" class="creator-avatar">
+                                    <span>EcoFoundation</span>
+                                </div>
+                                <span><i class="far fa-clock me-1"></i>12 days left</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: 75%;" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                            <div class="campaign-stats">
+                                <div class="campaign-stat">
+                                    <div class="stat-value">$45,000</div>
+                                    <div class="stat-label">Raised</div>
+                                </div>
+                                <div class="campaign-stat">
+                                    <div class="stat-value">$60,000</div>
+                                    <div class="stat-label">Goal</div>
+                                </div>
+                                <div class="campaign-stat">
+                                    <div class="stat-value">312</div>
+                                    <div class="stat-label">Supporters</div>
+                                </div>
+                            </div>
+                            <div class="campaign-footer">
+                                <a href="campaign-details.html" class="btn btn-primary w-100">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="campaign-card">
+                        <img src="/api/placeholder/400/200" alt="Education For All" class="campaign-image">
+                        <div class="card-body">
+                            <span class="campaign-type">Education</span>
+                            <h5 class="campaign-name">Education For All</h5>
+                            <p class="campaign-description">Supporting underprivileged children with quality education and school supplies.</p>
+                            <div class="campaign-meta">
+                                <div class="campaign-creator">
+                                    <img src="/api/placeholder/30/30" alt="Creator" class="creator-avatar">
+                                    <span>EduTrust</span>
+                                </div>
+                                <span><i class="far fa-clock me-1"></i>25 days left</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: 45%;" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                            <div class="campaign-stats">
+                                <div class="campaign-stat">
+                                    <div class="stat-value">$22,500</div>
+                                    <div class="stat-label">Raised</div>
+                                </div>
+                                <div class="campaign-stat">
+                                    <div class="stat-value">$50,000</div>
+                                    <div class="stat-label">Goal</div>
+                                </div>
+                                <div class="campaign-stat">
+                                    <div class="stat-value">189</div>
+                                    <div class="stat-label">Supporters</div>
+                                </div>
+                            </div>
+                            <div class="campaign-footer">
+                                <a href="campaign-details.html" class="btn btn-primary w-100">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="campaign-card">
+                        <img src="/api/placeholder/400/200" alt="Healthcare Access" class="campaign-image">
+                        <div class="card-body">
+                            <span class="campaign-type">Healthcare</span>
+                            <h5 class="campaign-name">Healthcare Access</h5>
+                            <p class="campaign-description">Creating mobile clinics to provide healthcare services to remote areas.</p>
+                            <div class="campaign-meta">
+                                <div class="campaign-creator">
+                                    <img src="/api/placeholder/30/30" alt="Creator" class="creator-avatar">
+                                    <span>MedRelief</span>
+                                </div>
+                                <span><i class="far fa-clock me-1"></i>8 days left</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: 85%;" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                            <div class="campaign-stats">
+                                <div class="campaign-stat">
+                                    <div class="stat-value">$85,000</div>
+                                    <div class="stat-label">Raised</div>
+                                </div>
+                                <div class="campaign-stat">
+                                    <div class="stat-value">$100,000</div>
+                                    <div class="stat-label">Goal</div>
+                                </div>
+                                <div class="campaign-stat">
+                                    <div class="stat-value">412</div>
+                                    <div class="stat-label">Supporters</div>
+                                </div>
+                            </div>
+                            <div class="campaign-footer">
+                                <a href="campaign-details.html" class="btn btn-primary w-100">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4" data-aos="fade-up">
+                <a href="campaigns.html" class="btn btn-outline-primary">View All Campaigns</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">How It Works</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <h3 class="step-title">Connect Your Wallet</h3>
+                        <p>Connect your Web3 wallet like MetaMask to interact with the blockchain and ensure secure transactions.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-icon">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <h3 class="step-title">Choose a Campaign</h3>
+                        <p>Browse through various campaigns and choose one that aligns with your values and interests.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-icon">
+                            <i class="fas fa-donate"></i>
+                        </div>
+                        <h3 class="step-title">Donate & Track</h3>
+                        <p>Make a donation and track how your contribution is making a difference with complete transparency.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact-section">
+        <div class="container">
+            <h2 class="section-title impact-title" data-aos="fade-up">Our Impact</h2>
+            <div class="row">
+                <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="impact-card">
+                        <div class="impact-icon">
+                            <i class="fas fa-droplet"></i>
+                        </div>
+                        <div class="impact-value">120K+</div>
+                        <div class="impact-text">People with clean water access</div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="impact-card">
+                        <div class="impact-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="impact-value">85K+</div>
+                        <div class="impact-text">Children educated</div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="impact-card">
+                        <div class="impact-icon">
+                            <i class="fas fa-tree"></i>
+                        </div>
+                        <div class="impact-value">500K+</div>
+                        <div class="impact-text">Trees planted</div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="impact-card">
+                        <div class="impact-icon">
+                            <i class="fas fa-heart-pulse"></i>
+                        </div>
+                        <div class="impact-value">250K+</div>
+                        <div class="impact-text">Medical treatments provided</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonial-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">What People Say</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="testimonial-card">
+                        <img src="/api/placeholder/80/80" alt="Testimonial" class="testimonial-avatar">
+                        <p class="testimonial-text">"ImpactChain has revolutionized how we fundraise for our community projects. The transparency blockchain provides is building trust with our donors."</p>
+                        <h5 class="testimonial-name">Sarah Johnson</h5>
+                        <div class="testimonial-role">NGO Director</div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-card">
+                        <img src="/api/placeholder/80/80" alt="Testimonial" class="testimonial-avatar">
+                        <p class="testimonial-text">"As a donor, I love seeing exactly where my money goes. The impact tracking feature gives me peace of mind knowing my contribution is making a difference."</p>
+                        <h5 class="testimonial-name">Mark Thompson</h5>
+                        <div class="testimonial-role">Regular Donor</div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="testimonial-card">
+                        <img src="/api/placeholder/80/80" alt="Testimonial" class="testimonial-avatar">
+                        <p class="testimonial-text">"Creating a campaign was so easy! The DApp helped us reach our funding goal in half the time we expected, and we could track everything in real-time."</p>
+                        <h5 class="testimonial-name">Lisa Wong</h5>
+                        <div class="testimonial-role">Campaign Creator</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section-padding" data-aos="fade-up">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="mb-4">Ready to Make a Difference?</h2>
+                    <p class="lead mb-4">Join our community of changemakers and support causes that matter to you.</p>
+                    <a href="campaigns.html" class="btn btn-primary me-3 mb-2">Explore Campaigns</a>
+                    <a href="create-campaign.html" class="btn btn-outline-primary mb-2">Start Your Campaign</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <a href="#" class="footer-logo text-white">ImpactChain</a>
+                    <p class="footer-text">
+                        A decentralized platform empowering NGOs and social causes through blockchain technology for complete transparency and accountability.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5 mb-md-0">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="campaigns.html">Explore</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="create-campaign.html">Start a Campaign</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-5 mb-md-0">
+                    <h5 class="footer-title">Resources</h5>
+                    <ul class="footer-links">
+                        <li><a href="documentation.html">Documentation</a></li>
+                        <li><a href="faq.html">FAQs</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="footer-title">Newsletter</h5>
+                    <p class="footer-text">Stay updated with our latest campaigns and initiatives.</p>
+                    <form class="mt-3">
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="Your Email" aria-label="Your Email">
+                            <button class="btn btn-primary" type="button">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <div class="container">
+                <p class="mb-0">© 2025 ImpactChain. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Campaign Template for Dynamic Loading -->
+    <template id="campaign-template">
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="campaign-card">
+                <span class="featured-badge d-none">Featured</span>
+                <img src="" class="campaign-image" alt="Campaign Image">
+                <div class="card-body">
+                    <span class="campaign-type"></span>
+                    <h5 class="campaign-name"></h5>
+                    <p class="campaign-description"></p>
+                    <div class="campaign-meta">
+                        <div class="campaign-creator">
+                            <img src="/api/placeholder/30/30" alt="Creator" class="creator-avatar">
+                            <span class="creator-name"></span>
+                        </div>
+                        <span class="campaign-time-left"></span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="campaign-stats">
+                        <div class="campaign-stat">
+                            <div class="stat-value campaign-raised"></div>
+                            <div class="stat-label">Raised</div>
+                        </div>
+                        <div class="campaign-stat">
+                            <div class="stat-value campaign-goal"></div>
+                            <div class="stat-label">Goal</div>
+                        </div>
+                        <div class="campaign-stat">
+                            <div class="stat-value campaign-supporters"></div>
+                            <div class="stat-label">Supporters</div>
+                        </div>
+                    </div>
+                    <div class="campaign-footer">
+                        <a href="#" class="btn btn-primary w-100 campaign-details">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <!-- Web3.js -->
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.8.0/dist/web3.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/contract-config.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/index.js"></script>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            once: true,
+            duration: 800,
+            offset: 100
+        });
+
+        // Back to top button
+        window.addEventListener('scroll', function() {
+            var backToTopButton = document.querySelector('.back-to-top');
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('show');
+            } else {
+                backToTopButton.classList.remove('show');
+            }
+        });
+
+        // Connect wallet functionality
+        document.getElementById('connectWallet').addEventListener('click', async function() {
+            if (typeof window.ethereum !== 'undefined') {
+                try {
+                    // Request account access
+                    const accounts = await ethereum.request({ method: 'eth_requestAccounts' });
+                    const account = accounts[0];
+                    
+                    // Update UI
+                    document.getElementById('connectWallet').innerHTML = '<i class="fas fa-check-circle me-2"></i>Connected';
+                    document.getElementById('connectWallet').classList.add('connected');
+                    document.getElementById('accountAddress').textContent = account.slice(0, 6) + '...' + account.slice(-4);
+                    document.getElementById('accountAddress').classList.remove('d-none');
+                    
+                    // Update wallet status
+                    const walletStatus = document.getElementById('wallet-status-indicator');
+                    walletStatus.innerHTML = '<i class="fas fa-check-circle me-2"></i>Wallet connected successfully';
+                    walletStatus.classList.remove('not-connected');
+                    walletStatus.classList.add('connected');
+                    
+                    // Initialize the DApp
+                    initDApp(account);
+                } catch (error) {
+                    console.error('User denied account access', error);
+                }
+            } else {
+                alert('Please install MetaMask or another Web3 provider to use this DApp!');
+            }
+        });
+
+        // Sample function to initialize the DApp
+        function initDApp(account) {
+            console.log('DApp initialized with account:', account);
+            // In a real application, this would load campaigns from the blockchain
+            loadCampaigns();
+        }
+
+        // Sample function to load campaigns (would connect to smart contract in production)
+        function loadCampaigns() {
+            // In a real application, this data would come from the blockchain
+            console.log('Loading campaigns...');
+            // For demo, we're using the hardcoded campaigns already in the HTML
+        }
+
+        // Handle category filter buttons
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                categoryButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                // In a real application, this would filter campaigns based on category
+            });
+        });
+
+        const searchQuery = App.searchQuery ? App.searchQuery.toLowerCase() : '';
+
+        if (searchQuery) {
+            const nameMatch = campaign.name && typeof campaign.name === 'string' && 
+                              campaign.name.toLowerCase().includes(searchQuery);
+            
+            const descMatch = campaign.description && typeof campaign.description === 'string' && 
+                             campaign.description.toLowerCase().includes(searchQuery);
+            
+            // Similar checks for category and owner...
+            
+            // If none of the fields match, exclude this campaign
+            if (!(nameMatch || descMatch || categoryMatch || ownerMatch)) {
+                return false;
+            }
+        }
+    </script>
+</body>
+</html>

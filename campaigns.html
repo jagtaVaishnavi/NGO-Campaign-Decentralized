@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Campaigns | NGODapp</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background-color: blue;">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">NGODapp</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="campaigns.html">Explore</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="create-campaign.html">Create Campaign</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">Dashboard</a>
+                    </li>
+                </ul>
+                <button id="connectWallet" class="btn btn-connect ms-lg-3">Connect Wallet</button>
+                <span id="accountAddress" class="d-none"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MetaMask Status -->
+    <div class="container mt-3">
+        <div id="metamask-status" class="alert alert-warning small">
+            Please connect to MetaMask to use the DApp.
+        </div>
+    </div>
+
+    <!-- Campaign Explorer Header -->
+    <div class="container mt-4">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h1 class="mb-0">Explore Campaigns</h1>
+                <p class="text-muted">Find and support impactful initiatives</p>
+            </div>
+            <div class="col-md-6">
+                <div class="input-group mb-3">
+                    <input type="text" id="searchInput" class="form-control" placeholder="Search campaigns..." aria-label="Search campaigns">
+                    <button class="btn btn-primary" type="button" id="searchButton">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Campaign Filters & Sorting Section -->
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-3">
+                <!-- Filter Panel -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Filter Campaigns</h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Status Filter -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Status</label>
+                            <div class="form-check">
+                                <input class="form-check-input status-filter" type="checkbox" value="0" id="statusActive" checked>
+                                <label class="form-check-label" for="statusActive">
+                                    Active
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input status-filter" type="checkbox" value="1" id="statusCompleted">
+                                <label class="form-check-label" for="statusCompleted">
+                                    Completed
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input status-filter" type="checkbox" value="2" id="statusExpired">
+                                <label class="form-check-label" for="statusExpired">
+                                    Expired
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Category Filter -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Category</label>
+                            <div class="form-check">
+                                <input class="form-check-input category-filter" type="checkbox" value="Education" id="catEducation" checked>
+                                <label class="form-check-label" for="catEducation">
+                                    Education
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input category-filter" type="checkbox" value="Health" id="catHealth" checked>
+                                <label class="form-check-label" for="catHealth">
+                                    Health
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input category-filter" type="checkbox" value="Environment" id="catEnvironment" checked>
+                                <label class="form-check-label" for="catEnvironment">
+                                    Environment
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input category-filter" type="checkbox" value="Relief" id="catRelief" checked>
+                                <label class="form-check-label" for="catRelief">
+                                    Relief
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input category-filter" type="checkbox" value="Others" id="catOthers" checked>
+                                <label class="form-check-label" for="catOthers">
+                                    Others
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Funding Progress Filter -->
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Funding Progress</label>
+                            <div class="form-check">
+                                <input class="form-check-input progress-filter" type="checkbox" value="0-25" id="progress25" checked>
+                                <label class="form-check-label" for="progress25">
+                                    0% - 25%
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input progress-filter" type="checkbox" value="25-50" id="progress50" checked>
+                                <label class="form-check-label" for="progress50">
+                                    25% - 50%
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input progress-filter" type="checkbox" value="50-75" id="progress75" checked>
+                                <label class="form-check-label" for="progress75">
+                                    50% - 75%
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input progress-filter" type="checkbox" value="75-100" id="progress100" checked>
+                                <label class="form-check-label" for="progress100">
+                                    75% - 100%
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Reset Filters Button -->
+                        <div class="d-grid">
+                            <button id="resetFilters" class="btn btn-outline-secondary">Reset All Filters</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-9">
+                <!-- Sorting & View Options -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="dropdown">
+                        <button class="btn btn-outline-primary dropdown-toggle" type="button" id="sortDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            Sort By: <span id="currentSort">Newest</span>
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="sortDropdown">
+                            <li><a class="dropdown-item sort-option" data-sort="newest" href="#">Newest</a></li>
+                            <li><a class="dropdown-item sort-option" data-sort="oldest" href="#">Oldest</a></li>
+                            <li><a class="dropdown-item sort-option" data-sort="amount-high" href="#">Funding (High to Low)</a></li>
+                            <li><a class="dropdown-item sort-option" data-sort="amount-low" href="#">Funding (Low to High)</a></li>
+                            <li><a class="dropdown-item sort-option" data-sort="progress-high" href="#">Progress (High to Low)</a></li>
+                            <li><a class="dropdown-item sort-option" data-sort="progress-low" href="#">Progress (Low to High)</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <div class="btn-group" role="group" aria-label="View options">
+                            <button type="button" class="btn btn-outline-primary view-option active" data-view="grid">
+                                <i class="fas fa-th-large"></i>
+                            </button>
+                            <button type="button" class="btn btn-outline-primary view-option" data-view="list">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Loading Indicator -->
+                <div id="loadingIndicator" class="text-center my-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading campaigns...</span>
+                    </div>
+                    <p class="mt-2">Loading campaigns...</p>
+                    <div class="progress mt-2" style="height: 5px;">
+                        <div id="loadingProgress" class="progress-bar" role="progressbar" style="width: 0%"></div>
+                    </div>
+                </div>
+                
+                <!-- Campaign Cards Container -->
+                <div id="campaignsGrid" class="row g-4"></div>
+                
+                <!-- No Results Message -->
+                <div id="noResults" class="alert alert-info text-center my-5 d-none">
+                    <i class="fas fa-search mb-3" style="font-size: 3rem;"></i>
+                    <h4>No campaigns found</h4>
+                    <p>Try changing your filters or search terms</p>
+                </div>
+                
+                <!-- Load More Button -->
+                <div class="text-center mt-4 mb-5">
+                    <button id="loadMoreBtn" class="btn btn-outline-primary d-none">
+                        Load More Campaigns
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Debug Section (for developers) -->
+    <div class="container mt-5 mb-5">
+        <div class="card border-secondary">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">
+                    <button class="btn btn-link text-secondary collapsed" data-bs-toggle="collapse" data-bs-target="#debugSection" aria-expanded="false" aria-controls="debugSection">
+                        Developer Debug Info
+                    </button>
+                </h5>
+            </div>
+            <div id="debugSection" class="collapse">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Contract Address:</strong> <span id="debugContractAddress">Not loaded</span></p>
+                            <p><strong>Network:</strong> <span id="debugNetwork">Not connected</span></p>
+                            <p><strong>Account:</strong> <span id="debugAccount">Not connected</span></p>
+                            <button class="btn btn-sm btn-info" onclick="App.checkConnectionHealth()">Test Connection</button>
+                            <button class="btn btn-sm btn-info" onclick="App.updateDebugInfo()">Refresh Info</button>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="contractAddressInput">Update Contract Address:</label>
+                                <div class="input-group">
+                                    <input type="text" id="contractAddressInput" class="form-control form-control-sm" placeholder="0x...">
+                                    <button class="btn btn-sm btn-outline-primary" onclick="updateContractAddress(document.getElementById('contractAddressInput').value)">Update</button>
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                <strong>Debug Log:</strong>
+                                <div id="debugLog" class="border p-2 mt-1" style="max-height: 150px; overflow-y: auto; font-size: 0.8rem;">
+                                    <div><small>Debug log initialized</small></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transaction Modal -->
+    <div class="modal fade" id="transactionModal" tabindex="-1" aria-labelledby="transactionModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="transactionModalLabel">Transaction Status</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="transactionStatus">
+                        <p>Processing your transaction...</p>
+                        <div class="d-flex justify-content-center">
+                            <div class="spinner-border" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h4>ImpactChain</h4>
+                    <p class="text-muted">A decentralized platform for transparent NGO fundraising using blockchain technology.</p>
+                    <div class="social-icons">
+                        <a href="#" class="text-white me-2"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-muted">Home</a></li>
+                        <li><a href="campaigns.html" class="text-muted">Explore</a></li>
+                        <li><a href="create-campaign.html" class="text-muted">Create Campaign</a></li>
+                        <li><a href="dashboard.html" class="text-muted">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+                    <h5>Resources</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-muted">Documentation</a></li>
+                        <li><a href="#" class="text-muted">FAQs</a></li>
+                        <li><a href="#" class="text-muted">Support</a></li>
+                        <li><a href="#" class="text-muted">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5>Subscribe to Our Newsletter</h5>
+                    <p class="text-muted">Get updates on new campaigns and features.</p>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control" placeholder="Your email" aria-label="Your email">
+                        <button class="btn btn-primary" type="button">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 bg-secondary">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0 text-muted">&copy; 2023 ImpactChain. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-muted me-3">Terms of Service</a>
+                    <a href="#" class="text-muted">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Template for Grid View -->
+    <template id="gridCardTemplate">
+        <div class="col-lg-4 col-md-6">
+            <div class="campaign-card">
+                <div class="position-relative">
+                    <img src="#" class="campaign-image card-img-top" alt="Campaign image">
+                    <span class="campaign-type position-absolute top-0 start-0 m-3"></span>
+                    <span class="campaign-status position-absolute top-0 end-0 m-3 badge"></span>
+                </div>
+                <div class="card-body">
+                    <h5 class="campaign-name"></h5>
+                    <p class="campaign-description"></p>
+                    <div class="campaign-meta">
+                        <div class="campaign-creator">
+                            <span class="creator-address"></span>
+                        </div>
+                        <span class="campaign-date"></span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar"></div>
+                    </div>
+                    <div class="campaign-stats">
+                        <div class="campaign-stat">
+                            <div class="stat-value campaign-raised"></div>
+                            <div class="stat-label">Raised</div>
+                        </div>
+                        <div class="campaign-stat">
+                            <div class="stat-value campaign-goal"></div>
+                            <div class="stat-label">Goal</div>
+                        </div>
+                        <div class="campaign-stat">
+                            <div class="stat-value campaign-donors"></div>
+                            <div class="stat-label">Donors</div>
+                        </div>
+                    </div>
+                    <div class="campaign-footer">
+                        <a href="#" class="btn btn-primary w-100 view-campaign">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Template for List View -->
+    <template id="listCardTemplate">
+        <div class="col-12 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-2">
+                            <img src="#" class="img-fluid rounded campaign-image" alt="Campaign image">
+                        </div>
+                        <div class="col-md-6">
+                            <span class="campaign-type badge bg-light text-primary mb-2"></span>
+                            <span class="campaign-status badge ms-2"></span>
+                            <h5 class="campaign-name"></h5>
+                            <p class="campaign-description mb-2"></p>
+                            <small class="text-muted">
+                                By <span class="creator-address"></span> | Created <span class="campaign-date"></span>
+                            </small>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="progress mb-2">
+                                <div class="progress-bar" role="progressbar"></div>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span class="campaign-raised"></span>
+                                <span class="campaign-goal"></span>
+                            </div>
+                            <div class="text-center mt-2">
+                                <small><span class="campaign-donors"></span> donors</small>
+                            </div>
+                        </div>
+                        <div class="col-md-1">
+                            <a href="#" class="btn btn-outline-primary btn-sm view-campaign">View</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Web3.js -->
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.7.0/dist/web3.min.js"></script>
+    <!-- Contract Configuration -->
+    <script src="js/contract-config.js"></script>
+    <!-- Application JS -->
+    <script src="js/app.js"></script>
+    <!-- Page-specific JS -->
+    <script src="js/campaigns.js"></script>
+</body>
+</html> 

@@ -1,0 +1,19 @@
+{
+  "name": "ngo-campaign-dapp",
+  "version": "1.0.0",
+  "description": "A decentralized application (DApp) for NGOs to create and manage fundraising campaigns using blockchain technology. This platform enables transparent campaign management for various causes such as tree plantation, blood donation, old age home support, orphanages, and social events.",
+  "main": "truffle-config.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@truffle/contract": "^4.6.31",
+    "web3": "^4.16.0"
+  }
+}

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campaign Details - NGO Campaign DApp</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">NGO Campaign DApp</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="create-campaign.html">Create Campaign</a>
+                    </li>
+                    <li class="nav-item">
+                        <span class="nav-link" id="accountAddress">Not Connected</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-5">
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Campaign Details</li>
+                    </ol>
+                </nav>
+                <div id="metamask-status" class="alert alert-warning">
+                    Please connect to MetaMask to view campaign details
+                </div>
+                <button class="btn btn-primary mb-3" id="connectWallet">Connect Wallet</button>
+                <div class="d-flex justify-content-end">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="collapse" data-bs-target="#debugSection">
+                        Show Debug Info
+                    </button>
+                </div>
+                <div class="collapse mb-3" id="debugSection">
+                    <div class="card card-body">
+                        <h5>Debug Information</h5>
+                        <p><strong>Contract Address:</strong> <span id="debugContractAddress"></span></p>
+                        <p><strong>Current Network:</strong> <span id="debugNetwork"></span></p>
+                        <p><strong>Connected Account:</strong> <span id="debugAccount"></span></p>
+                        
+                        <!-- Contract Address Update Form -->
+                        <div class="mt-3 mb-3">
+                            <div class="form-group">
+                                <label for="newContractAddress"><strong>Update Contract Address:</strong></label>
+                                <div class="input-group mt-1">
+                                    <input type="text" class="form-control form-control-sm" id="newContractAddress" 
+                                           placeholder="Enter new contract address (0x...)">
+                                    <button class="btn btn-sm btn-warning" id="updateContractBtn">Update</button>
+                                </div>
+                                <small class="form-text text-muted">
+                                    Use this to connect to a different contract deployment. This change applies until page refresh.
+                                </small>
+                                <div class="mt-2">
+                                    <button class="btn btn-sm btn-outline-secondary" id="resetContractBtn">
+                                        Reset to Default Contract
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="debugLog" class="alert alert-light">
+                            <small>Latest contract calls will appear here...</small>
+                        </div>
+                        <button id="refreshDebug" class="btn btn-sm btn-outline-primary">Refresh Debug Info</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row" id="campaignDetailsContainer">
+            <div class="col-md-12 text-center">
+                <div class="spinner-border" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p>Loading campaign details...</p>
+            </div>
+        </div>
+
+        <!-- Campaign Details Template -->
+        <template id="campaign-details-template">
+            <div class="col-md-8">
+                <div class="card mb-4">
+                    <img src="" class="card-img-top campaign-image" alt="Campaign Image">
+                    <div class="card-body">
+                        <h2 class="card-title campaign-name"></h2>
+                        <p class="card-text"><span class="badge rounded-pill campaign-status"></span></p>
+                        <div class="d-flex justify-content-between">
+                            <p class="card-text"><small class="text-muted campaign-type"></small></p>
+                            <p class="card-text"><small class="text-muted campaign-date"></small></p>
+                        </div>
+                        <div class="progress mb-3">
+                            <div class="progress-bar" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">0%</div>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <p class="card-text campaign-raised"></p>
+                            <p class="card-text campaign-goal"></p>
+                        </div>
+                        <p class="card-text campaign-description"></p>
+                        <p class="card-text"><small class="text-muted">Created by: <span class="campaign-owner"></span></small></p>
+                    </div>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h4>Recent Donations</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Donor</th>
+                                        <th>Amount</th>
+                                        <th>Date</th>
+                                        <th>Message</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="donationsList">
+                                    <!-- Donation rows will be loaded here dynamically -->
+                                    <tr>
+                                        <td colspan="4" class="text-center">
+                                            <div class="spinner-border" role="status">
+                                                <span class="visually-hidden">Loading...</span>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card sticky-top" style="top: 20px;">
+                    <div class="card-header">
+                        <h4>Make a Donation</h4>
+                    </div>
+                    <div class="card-body">
+                        <form id="donationForm">
+                            <div class="mb-3">
+                                <label for="donationAmount" class="form-label">Donation Amount (ETH) *</label>
+                                <input type="number" class="form-control" id="donationAmount" step="0.01" min="0.01" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="donationMessage" class="form-label">Message (Optional)</label>
+                                <textarea class="form-control" id="donationMessage" rows="3"></textarea>
+                                <div class="form-text">Leave a message of support for this campaign.</div>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary btn-lg" id="donateBtn">Donate Now</button>
+                            </div>
+                        </form>
+                        
+                        <div class="owner-actions mt-4" style="display: none;">
+                            <h5>Campaign Owner Actions</h5>
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-success campaign-complete-btn">Mark as Completed</button>
+                                <button class="btn btn-danger campaign-cancel-btn">Cancel Campaign</button>
+                                <button class="btn btn-warning campaign-withdraw-btn">Withdraw Funds</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <!-- Donation Template -->
+        <template id="donation-row-template">
+            <tr>
+                <td class="donation-donor"></td>
+                <td class="donation-amount"></td>
+                <td class="donation-date"></td>
+                <td class="donation-message"></td>
+            </tr>
+        </template>
+    </div>
+
+    <!-- Transaction Modal -->
+    <div class="modal fade" id="transactionModal" tabindex="-1" aria-labelledby="transactionModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="transactionModalLabel">Transaction Status</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="transactionStatus">
+                        <p>Processing your transaction...</p>
+                        <div class="d-flex justify-content-center">
+                            <div class="spinner-border" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <a href="#" class="footer-logo text-white">ImpactChain</a>
+                    <p class="footer-text">
+                        A decentralized platform empowering NGOs and social causes through blockchain technology for complete transparency and accountability.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5 mb-md-0">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="campaigns.html">Explore</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="create-campaign.html">Start a Campaign</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-5 mb-md-0">
+                    <h5 class="footer-title">Resources</h5>
+                    <ul class="footer-links">
+                        <li><a href="documentation.html">Documentation</a></li>
+                        <li><a href="faq.html">FAQs</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="footer-title">Newsletter</h5>
+                    <p class="footer-text">Stay updated with our latest campaigns and initiatives.</p>
+                    <form class="mt-3">
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="Your Email" aria-label="Your Email">
+                            <button class="btn btn-primary" type="button">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <div class="container">
+                <p class="mb-0">© 2025 ImpactChain. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Web3.js -->
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.8.0/dist/web3.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/contract-config.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/campaign-details.js"></script>
+</body>
+</html> 
